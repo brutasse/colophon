@@ -7,7 +7,7 @@
 # extracts files.
 
 ARG GO_VERSION=1.27@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a
-ARG ALPINE_VERSION=3.25
+ARG ALPINE_VERSION=3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 ARG PAGEFIND_SOURCE=https://github.com/Pagefind/pagefind/releases/download
 
 # ---------------------------------------------------------------- build
