@@ -41,11 +41,14 @@ async function railPage({ headings = 12, clientHeight = 100, native = false } = 
   // all answer top 0, which reads as scrolled to the end of the page.
   heads.forEach((h) => rect(h, { top: 5000 }));
 
+  // jsdom knows the spec's property names but cannot match :target-current, so
+  // the detection is stood in both ways: forced to pass for the native tests, to
+  // fail for the rest, and the rail answers which link the browser reports as
+  // current.
+  window.CSS.supports = native
+    ? (f) => f === 'scroll-target-group: auto' || f === 'selector(:target-current)'
+    : () => false;
   if (native) {
-    // jsdom knows the spec's property names but cannot match :target-current, so
-    // the native path is stood in: the detection passes, and the rail answers
-    // which link the browser reports as current.
-    window.CSS.supports = (f) => f === 'scroll-target-group: auto' || f === 'selector(:target-current)';
     const own = rail.querySelector.bind(rail);
     rail.querySelector = (sel) => (sel === 'a:target-current' ? links[native] : own(sel));
   }
